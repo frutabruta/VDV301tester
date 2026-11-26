@@ -96,6 +96,7 @@ private:
     bool timeServiceEnabled=false;
     bool useGolemioApi=true;
     bool useNativePosition=false;
+    bool overrideTimestampsWithWorkingDate=false;
 
 
     //datove struktury
@@ -486,6 +487,8 @@ private slots:
     void slotDebugServiceToTable(QZeroConfService zcs);
     void slotUpdateServiceTable();
     void on_pushButton_configurationAnnouncementFolder_clicked();
+
+    void on_checkBox_data_modifyTimestamps_stateChanged(int arg1);
 
 signals:
     // void signalZahajImport(QString cesta);

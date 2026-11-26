@@ -3488,6 +3488,14 @@ void MainWindow::updateVehicleLocationDisplay(Vdv301Enumerations::LocationStateE
 void MainWindow::updataWorkingDate()
 {
     qCDebug(MainWindowLog) <<  Q_FUNC_INFO;
+
+    if(overrideTimestampsWithWorkingDate)
+    {
+        customerInformationService1_0.setWorkingDate(vehicleState.referenceDate);
+        customerInformationService2_3.setWorkingDate(vehicleState.referenceDate);
+        customerInformationService2_3CZ1_0.setWorkingDate(vehicleState.referenceDate);
+    }
+
     ui->dateEdit_data_workingDate->setDate(vehicleState.referenceDate);
     ui->calendarWidget_data_workingDate->setSelectedDate(vehicleState.referenceDate);
 
@@ -3644,5 +3652,12 @@ void MainWindow::on_pushButton_configurationAnnouncementFolder_clicked()
         voiceAnnouncer.setPath(loadedFolder);
         settings->setValue("voiceAnnouncer/recordingsFolder",loadedFolder);
     }
+}
+
+
+void MainWindow::on_checkBox_data_modifyTimestamps_stateChanged(int arg1)
+{
+    overrideTimestampsWithWorkingDate=arg1;
+    updataWorkingDate();
 }
 

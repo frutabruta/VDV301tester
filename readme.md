@@ -159,6 +159,9 @@ mingw32-make install
 
 
 ## Changelog
+- 20261126_1918
+  - added working date override checkbox  - sets the departure/arrival date to the one selected in calendar
+
 - 20261021_1326
   - added set announcement folder path
   - setting announcementType with voiceAnnouncer/announcementType in settings.ini

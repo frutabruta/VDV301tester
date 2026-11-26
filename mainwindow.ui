@@ -1871,7 +1871,7 @@ expected</string>
            </font>
           </property>
           <property name="currentIndex">
-           <number>2</number>
+           <number>0</number>
           </property>
           <widget class="QWidget" name="tab_moznosti_nast">
            <attribute name="title">
@@ -1912,6 +1912,13 @@ expected</string>
                   </property>
                   <property name="text">
                    <string>Today</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QCheckBox" name="checkBox_data_modifyTimestamps">
+                  <property name="text">
+                   <string>use for VDV301 timestamps</string>
                   </property>
                  </widget>
                 </item>
