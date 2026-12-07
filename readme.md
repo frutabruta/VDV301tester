@@ -15,7 +15,8 @@ This is a program used to test devices compatible with VDV301 1.0, VDV301 2.3 an
     - change V1.0 device ID
     - get DeviceStatus
     - get DeviceInformation
-
+  - PassengerCountingService 2.1 subscriber
+    - can read data from one connected APC sensor
   - CustomerInformationService
     - AllData
     - CurrentDisplayContent
@@ -159,6 +160,12 @@ mingw32-make install
 
 
 ## Changelog
+- 20261207_2302
+  - display of ApcData received from PassengerCountingService 2.1
+    - apcimported removed
+    - new class ApcHandler
+    - new class ApcRecordInserter
+
 - 20261126_1918
   - added working date override checkbox  - sets the departure/arrival date to the one selected in calendar
 

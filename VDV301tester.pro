@@ -124,9 +124,13 @@ SOURCES += \
     VDV301subscriber/httpserversubscriber.cpp \
     VDV301subscriber/ibisipsubscribermultiplepublishers.cpp \
     VDV301subscriber/ibisipsubscriberonepublisher.cpp \
+    VDV301subscriber/pcspublisherstruct.cpp \
+    VDV301subscriber/pcssubscriber.cpp \
     VDV301subscriber/publisherstruct.cpp \
     VDV301subscriber/remotecontrolsubscriber.cpp \
     VDV301subscriber/xmlgeneratorsubscriber.cpp \
+    VDV301subscriber/xmlgeneratorsubscriberpcs.cpp \
+    VDV301subscriber/xmlparserpcs.cpp \
     VDV301subscriber/xmlparserremotecontrol.cpp \
     VDV301subscriber/xmlparsersubscriber.cpp \
     VDV301testy/polozkatestu.cpp \
@@ -137,8 +141,11 @@ SOURCES += \
     VoiceAnnouncer/queuesoundplayer.cpp \
     VoiceAnnouncer/voiceannouncer.cpp \
     XmlRopidImportStream/sqlitebase.cpp \
+    XmlRopidImportStream/xmlimportapcdpp.cpp \
     XmlRopidImportStream/xmlimportjr.cpp \
     XmlRopidImportStream/xmlropidimportstream.cpp \
+    apchandler.cpp \
+    apcrecordinserter.cpp \
     gnsslocationservicesubscriberdummy.cpp \
     locationevents.cpp \
     logfile.cpp \
@@ -234,9 +241,13 @@ HEADERS += \
     VDV301subscriber/httpserversubscriber.h \
     VDV301subscriber/ibisipsubscribermultiplepublishers.h \
     VDV301subscriber/ibisipsubscriberonepublisher.h \
+    VDV301subscriber/pcspublisherstruct.h \
+    VDV301subscriber/pcssubscriber.h \
     VDV301subscriber/publisherstruct.h \
     VDV301subscriber/remotecontrolsubscriber.h \
     VDV301subscriber/xmlgeneratorsubscriber.h \
+    VDV301subscriber/xmlgeneratorsubscriberpcs.h \
+    VDV301subscriber/xmlparserpcs.h \
     VDV301subscriber/xmlparsersubscriber.h \
     VDV301testy/polozkatestu.h \
     VDV301testy/testdemo.h \
@@ -246,8 +257,11 @@ HEADERS += \
     VoiceAnnouncer/queuesoundplayer.h \
     VoiceAnnouncer/voiceannouncer.h \
     XmlRopidImportStream/sqlitebase.h \
+    XmlRopidImportStream/xmlimportapcdpp.h \
     XmlRopidImportStream/xmlimportjr.h \
     XmlRopidImportStream/xmlropidimportstream.h \
+    apchandler.h \
+    apcrecordinserter.h \
     gnsslocationservicesubscriberdummy.h \
     locationevents.h \
     logfile.h \

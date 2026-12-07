@@ -139,6 +139,7 @@ MainWindow::MainWindow(QSettings* newQSettings, QString newWritableDirectory,  Q
 
     devMgmtSubscriber.start();
     remoteControlSubscriber.start();
+    apcHandler.start();
 
     //ui->stackedWidget_palPc->setWindowState(Qt::WindowFullScreen);
 
@@ -296,6 +297,9 @@ void MainWindow::allConnects()
     connect(&locationEvents,&LocationEvents::signalDepartedStop,this,&MainWindow::slotLocationLeaveArea);
 
     connect(&positionGetter,&PositionGetter::signalPositionUpdate,this,&MainWindow::slotLocationGetterPositionChanged);
+
+    //apc
+    connect(&apcHandler,&ApcHandler::signalNumbersUpdated,this,&MainWindow::slotApcDataReceived);
 }
 
 
@@ -630,6 +634,7 @@ int MainWindow::eventArrival()
     qCDebug(MainWindowLog) <<  Q_FUNC_INFO;
     eventStopTimersRide();
 
+
     if(!isInRange(vehicleState.currentStopIndex0,vehicleState.getCurrentTrip().globalStopPointDestinationList.count(),Q_FUNC_INFO ))
     {
         return 0;
@@ -772,6 +777,13 @@ int MainWindow::eventDeparture()
             break;
 
         }
+
+        apcHandler.eventDeparture(departingFromStopPointDestination,
+                             vehicleState.currentVehicleRun.rootLine.c,
+                             vehicleState.currentVehicleRun.order,
+                             vehicleState.vehicleNumber,
+                             positionWgs84);
+
         //timerAfterStopToBetweenStop.start(); //disabled due to possible crashes caused by this
     }
 
@@ -802,6 +814,9 @@ void MainWindow::eventEnterService()
 
 
     avlSetGeneral();
+
+    apcHandler.resetCounters();
+    apcHandler.resetDeparted();
 
     if(avlEnabled)
     {
@@ -2877,6 +2892,31 @@ void MainWindow::slotAktualizacePracData()
     initializeSelectionListView();
 }
 
+void MainWindow::slotApcDataReceived()
+{
+
+    qDebug()<<Q_FUNC_INFO;
+    //ui->plainTextEdit_receivedData->setPlainText(data);
+
+    int inCount=0;
+    int outCount=0;
+    int doorId=0;
+
+    //xmlParserPcs.parseBasicNumbers(data,inCount,outCount,doorId);
+
+    ui->label_apcIn->setText(QString::number(apcHandler.countIn));
+    ui->label_rideApcCountIn->setText(QString::number(apcHandler.countIn));
+
+    ui->label_apcOut->setText(QString::number(apcHandler.countOut));
+    ui->label_rideApcCountOut->setText(QString::number(apcHandler.countOut));
+
+    ui->label_apcInVehicle->setText(QString::number(apcHandler.departed));
+    ui->label_rideApcInside->setText(QString::number(apcHandler.departed));
+
+
+    //vdv301MessageLogHandler.addRecord(QDateTime::currentDateTime(),data,inCount,outCount,doorId);
+}
+
 void MainWindow::slotCis2_3CZ1_0PortUpdate(int port)
 {
     ui->label_statusCisPort->setText(QString::number(port));
@@ -2950,10 +2990,11 @@ void MainWindow::slotDownloadConnectionsFromCurrentStop()
 void MainWindow::slotGnssUpdateWgs84(QPointF coordinates)
 {
     qCDebug(MainWindowLog) <<  Q_FUNC_INFO;
-    avl.slotUpdatePosition(coordinates);
-    updatePositionLabel(coordinates);
-    locationEvents.slotGnssUpdateWgs84(coordinates);
-    trajectoryJumper.setMapaBod(coordinates,MnozinaBodu::WGS84);
+    positionWgs84=coordinates;
+    avl.slotUpdatePosition(positionWgs84);
+    updatePositionLabel(positionWgs84);
+    locationEvents.slotGnssUpdateWgs84(positionWgs84);
+    trajectoryJumper.setMapaBod(positionWgs84,MnozinaBodu::WGS84);
 }
 
 void MainWindow::slotGnssUpdateSjtsk(QPointF coordinates)
@@ -3659,5 +3700,11 @@ void MainWindow::on_checkBox_data_modifyTimestamps_stateChanged(int arg1)
 {
     overrideTimestampsWithWorkingDate=arg1;
     updataWorkingDate();
+}
+
+
+void MainWindow::on_pushButton_apcReset_clicked()
+{
+    apcHandler.resetCounters();
 }
 

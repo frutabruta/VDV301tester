@@ -17,6 +17,7 @@
 
 
 #include "Avl/avl.h"
+#include "apchandler.h"
 #include "gnsslocationservicesubscriberdummy.h"
 #include "GolemioClient/golemiodepartureboardsv2.h"
 #include "IbisSender/ipispid.h"
@@ -99,16 +100,19 @@ private:
     bool overrideTimestampsWithWorkingDate=false;
 
 
-    //datove struktury
-    VehicleState vehicleState;
 
     QVector<Vdv301DisplayContent> globalDisplayContentList2_3CZ1_0;
     QFile logFileQFile;
+
+
 
     //SQLprace mojesql;
     SqlRopidXmlQueries sqlRopidQueries;
 
     //instance knihoven
+
+    ApcHandler apcHandler;
+
     SpecialAnnouncementParser konfigurace;
     QSettings *settings;
 
@@ -149,6 +153,10 @@ private:
     void testStart(int index);
     void testStop(int index); //unused
 
+
+    //datove struktury
+    VehicleState vehicleState;
+
     //promenne
     QString xmlFilePath="";
     QDate validityFrom;
@@ -157,6 +165,8 @@ private:
     QString xmlTrajectoryType=""; // N/A, WGS84, S-JTSK
 
     QString mWritableDirectory="";
+
+    QPointF positionWgs84;
 
 
     //modely
@@ -480,6 +490,7 @@ private slots:
     void on_checkBox_debugLogEnable_stateChanged(int arg1);
     void on_pushButton_detection_setId_clicked();
 
+    void slotApcDataReceived();
     void slotServiceTableUpdate();
     void slotRemoteControlAction(Vdv301Enumerations::RemoteControlMessageTypeEnumeration message);
 
@@ -489,6 +500,9 @@ private slots:
     void on_pushButton_configurationAnnouncementFolder_clicked();
 
     void on_checkBox_data_modifyTimestamps_stateChanged(int arg1);
+
+
+    void on_pushButton_apcReset_clicked();
 
 signals:
     // void signalZahajImport(QString cesta);
